@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine 💖</title>
+<style>
+/* ----------------- Body & center ----------------- */
+body {
+    margin: 0;
+    height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(#ffe6f0, #fff0f6);
+    overflow: hidden;
+}
+
+/* ----------------- Card ----------------- */
+.card {
+    background: rgba(255,255,255,0.95);
+    padding: 30px;
+    border-radius: 20px;
+    width: 350px;
+    text-align: center;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    transition: transform 0.3s;
+}
+
+.card:hover { transform: scale(1.05); }
+
+h1,h2 { color: #d6336c; margin-bottom: 20px; }
+
+/* ----------------- Buttons ----------------- */
+button {
+    background: #ff85a2;
+    border: none;
+    padding: 10px 25px;
+    margin: 10px;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+    color: white;
+    transition: transform 0.2s, background 0.2s;
+}
+
+button:hover {
+    background: #ff4d79;
+    transform: scale(1.1);
+}
+
+.hidden { display: none; }
+#noBtn { position: absolute; }
+img.bouquet { width: 150px; margin-top: 20px; }
+p.letter { min-height: 120px; font-size: 16px; line-height: 1.5; color: #333; text-align: left; }
+</style>
+</head>
+<body>
+
+<!-- Question -->
+<div id="question" class="card">
+    <h1>Will you be my Valentine? 🌹</h1>
+    <button onclick="showGifts()">Yes 💕</button>
+    <button id="noBtn">No 💔</button>
+</div>
+
+<!-- Gifts -->
+<div id="gifts" class="card hidden">
+    <h2>Choose your gift 🎁</h2>
+    <button onclick="showLetter('🌸 Flowers')">🌸 Flowers</button>
+    <button onclick="showLetter('🍫 Chocolates')">🍫 Chocolates</button>
+    <button onclick="showLetter('🧸 Teddy')">🧸 Teddy</button>
+</div>
+
+<!-- First Letter -->
+<div id="letter" class="card hidden">
+    <h2>My Love Letter 💌</h2>
+    <p id="letterContent" class="letter"></p>
+    <button id="nextBtn" class="hidden" onclick="showBouquet()">Next 🌷</button>
+</div>
+
+<!-- Bouquet + Second Letter -->
+<div id="bouquetCard" class="card hidden">
+    <h2>For You 🌹</h2>
+    <img src="https://i.postimg.cc/8c8bQ1hV/bouquet.png" class="bouquet">
+    <p id="secondLetter" class="letter"></p>
+    <button onclick="restart()">Again ❤️</button>
+</div>
+
+<script>
+// ----------------- No button runs away -----------------
+const noBtn = document.getElementById("noBtn");
+noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+    noBtn.style.left = `${x}px`;
+    noBtn.style.top = `${y}px`;
+});
+
+// ----------------- Show gifts -----------------
+function showGifts() {
+    document.getElementById("question").classList.add("hidden");
+    document.getElementById("gifts").classList.remove("hidden");
+}
+
+// ----------------- Typewriter animation -----------------
+function typeWriter(element, text, callback) {
+    element.innerHTML = "";
+    let i = 0;
+    const interval = setInterval(() => {
+        element.innerHTML += text.charAt(i);
+        i++;
+        if(i >= text.length) {
+            clearInterval(interval);
+            if(callback) callback();
+        }
+    }, 50);
+}
+
+// ----------------- Show first letter -----------------
+function showLetter(gift) {
+    document.getElementById("gifts").classList.add("hidden");
+    const letterDiv = document.getElementById("letter");
+    letterDiv.classList.remove("hidden");
+    const letterContent = document.getElementById("letterContent");
+    const text = `My love,\n\nFrom the moment you came into my life, everything became brighter and warmer. You are my favorite thought and my forever person.\n\nThank you for choosing me today and always.\n\nYou chose: ${gift} 🎁`;
+    typeWriter(letterContent, text, () => {
+        document.getElementById("nextBtn").classList.remove("hidden");
+    });
+}
+
+// ----------------- Show bouquet + second letter -----------------
+function showBouquet() {
+    document.getElementById("letter").classList.add("hidden");
+    const bouquetCard = document.getElementById("bouquetCard");
+    bouquetCard.classList.remove("hidden");
+    const secondLetter = document.getElementById("secondLetter");
+    const text = "You will always be mine 💖";
+    typeWriter(secondLetter, text);
+}
+
+// ----------------- Restart -----------------
+function restart() {
+    document.getElementById("bouquetCard").classList.add("hidden");
+    document.getElementById("question").classList.remove("hidden");
+    document.getElementById("nextBtn").classList.add("hidden");
+    document.getElementById("letterContent").innerHTML = "";
+    document.getElementById("secondLetter").innerHTML = "";
+}
+</script>
+
+</body>
+</html>
